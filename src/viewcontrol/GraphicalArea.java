@@ -1,5 +1,6 @@
 package viewcontrol;
 
+import model.Circle;
 import model.Line;
 import model.Point;
 import model.Shape;
@@ -11,6 +12,7 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import model.Rectangle;
 
 
 
@@ -22,7 +24,7 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
     private TopBar topBar;
     private Point pInit;
     private Point pEnd;
-    private boolean b;
+    private boolean isDrawing;
     private List<Shape> shapes;
 
     public GraphicalArea(BottomBar bottomBar, TopBar topBar) {
@@ -34,15 +36,31 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         this.setBackground(Color.WHITE);
         pInit=new Point(0,0);
         pEnd=new Point(0,0);
-        b=true;
+        isDrawing=false;
         shapes= new ArrayList<Shape>();
     }
 
     @Override
-    public void mouseDragged(MouseEvent e) {
-        this.pEnd=new Point(e.getX(),e.getY());
+    public void mousePressed(MouseEvent e) {
+        this.pInit = new Point(e.getX(), e.getY());
+        this.pEnd = this.pInit;
+        this.isDrawing = true;
         this.draw();
+        this.bottomBar.setWelcomeMessage("release to view the shape");
+    }
 
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        this.pEnd = new Point(e.getX(), e.getY());
+        this.draw();
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        this.pEnd = new Point(e.getX(), e.getY());
+        this.isDrawing = false;
+        this.bottomBar.setWelcomeMessage("Click to initiate a shape");
+        this.draw();
     }
 
     @Override
@@ -54,22 +72,8 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mousePressed(MouseEvent e) {
-        this.pInit=new Point(e.getX(),e.getY());
-        System.out.println("debut: "+pInit.toString());
         this.bottomBar.setWelcomeMessage("release to view the shape");
-    }
 
-    @Override
-    public void mouseReleased(MouseEvent e) {
-        this.pEnd=new Point(e.getX(),e.getY());
-        System.out.println("fin: "+pEnd.toString());
-        this.bottomBar.setWelcomeMessage("Click to initiate a shape");
-        this.draw();
     }
 
     @Override
@@ -82,21 +86,59 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
 
     }
 
-    private void draw(){
-        Graphics g =this.getGraphics();
-        //Color color= this.topBar.getSelectedcolor();
-        switch (this.topBar.getSelectedshape()){
+    private void draw() {
+        // 1. Récupération de la couleur
+        Object selectedcolor = this.topBar.getSelectedcolor();
+        Color colors = Color.BLACK;
+        String colorStr = selectedcolor.toString();
+        if ("RED"==colorStr) {
+            colors = Color.RED; }
+        else if ("BLUE"==colorStr) {
+            colors = Color.BLUE; }
+        else if ("GREEN"==colorStr) {
+            colors = Color.GREEN; }
+        else if ("YELLOW"==colorStr) {
+            colors = Color.YELLOW; }
+
+        //Création de la forme
+        Shape newShape = null;
+        switch (this.topBar.getSelectedshape()) {
             case LINE:
-                Line line= new Line(Color.BLACK,pInit,pEnd);
-                line.draw(g);
+                newShape = new Line(colors, pInit, pEnd);
+                newShape.setColor(colors);
                 break;
+
+            case CIRCLE:
+                newShape = new Circle(colors, pInit, pEnd);
+                break;
+
+            case RECTANGLE:
+                newShape = new Rectangle(colors, pInit, pEnd);
+                break;
+
             default:
                 throw new IllegalStateException("Unexpected value: " + this.topBar.getSelectedshape());
         }
 
-        //public paintComponent(Graphics g){
-            //g.
-
+        if (this.isDrawing) {
+            if (this.shapes.isEmpty() || pInit.equals(pEnd)) {
+                this.shapes.add(newShape);
+            } else {
+                this.shapes.set(this.shapes.size() - 1, newShape);
+            }
+        } else {
+            if (!this.shapes.isEmpty()) {
+                this.shapes.set(this.shapes.size() - 1, newShape);
+            }
+        }
+        this.repaint();
+    }
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            for (Shape s : this.shapes) {
+                s.draw(g);
+            }
         }
 
 }

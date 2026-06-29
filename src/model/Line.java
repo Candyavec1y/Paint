@@ -12,14 +12,11 @@ public class Line extends Shape{
         this.p2 = p2;
     }
 
-    public Line(Color color) {
-        super(color);
-    }
-
 
     @Override
     public void draw(Graphics g){
         super.draw(g);
+        g.setColor(this.color);
         g.drawLine(p1.getX(),p1.getY(),p2.getX(),p2.getY());
     }
 }

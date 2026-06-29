@@ -5,7 +5,6 @@ import java.awt.*;
 public enum Enumcolor {
     GREEN,
     RED,
-    PURPLE,
     BLUE,
     YELLOW;
 

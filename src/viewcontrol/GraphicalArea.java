@@ -1,9 +1,10 @@
 package viewcontrol;
 
-import model.Circle;
-import model.Line;
+import model.*;
 import model.Point;
+import model.Rectangle;
 import model.Shape;
+import model.Triangle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +13,6 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-import model.Rectangle;
-
 
 
 import static model.EnumShape.*;
@@ -91,13 +90,13 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         Object selectedcolor = this.topBar.getSelectedcolor();
         Color colors = Color.BLACK;
         String colorStr = selectedcolor.toString();
-        if ("RED"==colorStr) {
+        if ("RED".equals(colorStr)) {
             colors = Color.RED; }
-        else if ("BLUE"==colorStr) {
+        else if ("BLUE".equals(colorStr)) {
             colors = Color.BLUE; }
-        else if ("GREEN"==colorStr) {
+        else if ("GREEN".equals(colorStr)) {
             colors = Color.GREEN; }
-        else if ("YELLOW"==colorStr) {
+        else if ("YELLOW".equals(colorStr)) {
             colors = Color.YELLOW; }
 
         //Création de la forme
@@ -114,6 +113,10 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
 
             case RECTANGLE:
                 newShape = new Rectangle(colors, pInit, pEnd);
+                break;
+
+            case TRIANGLE:
+                newShape = new Triangle(colors, pInit, pEnd);
                 break;
 
             default:

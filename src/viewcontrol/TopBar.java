@@ -12,6 +12,16 @@ import java.awt.event.ActionListener;
 public class TopBar extends JPanel implements ActionListener {
     private JComboBox dropdownColor;
     private JComboBox dropdownShape;
+    private JButton clearButton;
+    private JButton undoButton;
+
+    private class ClearListener implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("button pressed: clear");
+        }
+    }
 
     public TopBar() {
         super();
@@ -23,6 +33,22 @@ public class TopBar extends JPanel implements ActionListener {
         this.add(this.dropdownShape);
         this.dropdownColor.addActionListener(this);
         this.dropdownShape.addActionListener(this);
+        this.clearButton=new JButton("clear");
+        this.undoButton=new JButton("undo");
+        this.add(this.clearButton);
+        this.add(this.undoButton);
+        this.clearButton.addActionListener(new ClearListener());
+
+        class UndoListener implements ActionListener {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("button pressed: undo");
+            }
+        }
+
+        this.undoButton.addActionListener(new UndoListener());
+
     }
 
     static void main() {

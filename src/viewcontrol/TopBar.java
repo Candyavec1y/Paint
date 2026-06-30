@@ -2,10 +2,8 @@ package viewcontrol;
 
 import model.EnumShape;
 import model.Enumcolor;
-import model.Shape;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -14,16 +12,21 @@ public class TopBar extends JPanel implements ActionListener {
     private JComboBox dropdownShape;
     private JButton clearButton;
     private JButton undoButton;
+    private Window window;
+    private JButton eraserButton;
 
     private class ClearListener implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("button pressed: clear");
+            window.clear();
         }
     }
 
-    public TopBar() {
+
+
+    public TopBar(Window w) {
         super();
         Enumcolor[] colors= Enumcolor.values();
         EnumShape[] shapes= EnumShape.values();
@@ -33,10 +36,13 @@ public class TopBar extends JPanel implements ActionListener {
         this.add(this.dropdownShape);
         this.dropdownColor.addActionListener(this);
         this.dropdownShape.addActionListener(this);
+
+        //clear et undo
         this.clearButton=new JButton("clear");
         this.undoButton=new JButton("undo");
         this.add(this.clearButton);
         this.add(this.undoButton);
+
         this.clearButton.addActionListener(new ClearListener());
 
         class UndoListener implements ActionListener {
@@ -44,18 +50,33 @@ public class TopBar extends JPanel implements ActionListener {
             @Override
             public void actionPerformed(ActionEvent e) {
                 System.out.println("button pressed: undo");
+                window.undo();
             }
         }
 
         this.undoButton.addActionListener(new UndoListener());
 
-    }
+        //window
+        this.window=w;
 
-    static void main() {
-        JFrame window = new JFrame();
-        TopBar bar = new TopBar();
-        window.add(bar);
-        window.setVisible(true);
+        //eraser
+        this.eraserButton=new JButton("enable eraser");
+        eraserButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (eraserButton.getText().equals("Enable Eraser")) {
+                    window.enableEraser();
+                    eraserButton.setText("Disable Eraser");
+                } else {
+                    window.disableEraser();
+                    eraserButton.setText("Enable Eraser");
+                }
+            }
+
+        });
+        this.add(eraserButton);
+
     }
 
     @Override

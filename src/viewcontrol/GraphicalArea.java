@@ -25,6 +25,7 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
     private Point pEnd;
     private boolean isDrawing;
     private List<Shape> shapes;
+    private boolean isErasing;
 
     public GraphicalArea(BottomBar bottomBar, TopBar topBar) {
         super();
@@ -37,6 +38,7 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         pEnd=new Point(0,0);
         isDrawing=false;
         shapes= new ArrayList<Shape>();
+        isErasing=false;
     }
 
     @Override
@@ -87,6 +89,10 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
 
     private void draw() {
         // 1. Récupération de la couleur
+        if (this.isErasing) {
+            this.erase();
+            return; // On stoppe l'exécution de draw() ici.
+        }
         Object selectedcolor = this.topBar.getSelectedcolor();
         Color colors = Color.BLACK;
         String colorStr = selectedcolor.toString();
@@ -119,6 +125,13 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
                 newShape = new Triangle(colors, pInit, pEnd);
                 break;
 
+            case EQUILATERAL:
+                newShape = new Equilateral(colors, pInit, pEnd);
+                break;
+            case TRUCK:
+                newShape = new Truck(colors, pInit, pEnd);
+                break;
+
             default:
                 throw new IllegalStateException("Unexpected value: " + this.topBar.getSelectedshape());
         }
@@ -136,12 +149,36 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         }
         this.repaint();
     }
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            for (Shape s : this.shapes) {
-                s.draw(g);
-            }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        for (Shape s : this.shapes) {
+            s.draw(g);
         }
+    }
+
+    public void clear(){
+        this.shapes=new ArrayList<Shape>();
+        this.repaint();
+    }
+
+    public void undo(){
+        this.shapes.remove(shapes.size()-1);
+        this.repaint();
+    }
+
+    public void enableEraser(){
+        this.isErasing=true;
+    }
+
+    public void disableEraser(){
+        this.isErasing=false;
+    }
+    public void erase(){
+        Eraser eraser=new Eraser(this.pEnd,20);
+        this.shapes.add(eraser);
+        this.repaint();
+    }
 
 }

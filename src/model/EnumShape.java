@@ -4,6 +4,7 @@ public enum EnumShape {
     LINE,
     RECTANGLE,
     CIRCLE,
-    TRIANGLE;
-
+    TRIANGLE,
+    EQUILATERAL,
+    TRUCK;
 }

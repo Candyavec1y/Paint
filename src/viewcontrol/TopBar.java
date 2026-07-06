@@ -14,6 +14,7 @@ public class TopBar extends JPanel implements ActionListener {
     private JButton undoButton;
     private Window window;
     private JButton eraserButton;
+    private JComboBox dropdownWidth;
 
     private class ClearListener implements ActionListener {
 
@@ -28,6 +29,7 @@ public class TopBar extends JPanel implements ActionListener {
 
     public TopBar(Window w) {
         super();
+        //color and shape
         Enumcolor[] colors= Enumcolor.values();
         EnumShape[] shapes= EnumShape.values();
         this.dropdownColor = new JComboBox(colors);
@@ -36,6 +38,12 @@ public class TopBar extends JPanel implements ActionListener {
         this.add(this.dropdownShape);
         this.dropdownColor.addActionListener(this);
         this.dropdownShape.addActionListener(this);
+
+        //width
+        Integer[] widths = {2, 5, 10, 15, 20};
+        this.dropdownWidth = new JComboBox<>(widths);
+        this.add(this.dropdownWidth);
+        this.dropdownWidth.addActionListener(this);
 
         //clear et undo
         this.clearButton=new JButton("clear");
@@ -83,6 +91,7 @@ public class TopBar extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         System.out.println("couleur="+this.getSelectedcolor());
         System.out.println("shape="+this.getSelectedshape());
+        System.out.println("shape="+this.getSelectedwidth());
     }
 
     public Object getSelectedcolor(){
@@ -90,5 +99,8 @@ public class TopBar extends JPanel implements ActionListener {
     }
     public Object getSelectedshape(){
         return this.dropdownShape.getSelectedItem();
+    }
+    public Object getSelectedwidth(){
+        return this.dropdownWidth.getSelectedItem();
     }
 }

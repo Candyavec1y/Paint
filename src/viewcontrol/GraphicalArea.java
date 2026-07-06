@@ -88,11 +88,13 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
     }
 
     private void draw() {
-        // 1. Récupération de la couleur
         if (this.isErasing) {
             this.erase();
-            return; // On stoppe l'exécution de draw() ici.
+            return;
         }
+
+        int width=(int) (this.topBar.getSelectedwidth());
+
         Object selectedcolor = this.topBar.getSelectedcolor();
         Color colors = Color.BLACK;
         String colorStr = selectedcolor.toString();
@@ -105,31 +107,35 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         else if ("YELLOW".equals(colorStr)) {
             colors = Color.YELLOW; }
 
-        //Création de la forme
         Shape newShape = null;
         switch (this.topBar.getSelectedshape()) {
             case LINE:
-                newShape = new Line(colors, pInit, pEnd);
+                newShape = new Line(colors, pInit, pEnd,width);
                 newShape.setColor(colors);
                 break;
 
             case CIRCLE:
-                newShape = new Circle(colors, pInit, pEnd);
+                newShape = new Circle(colors, pInit, pEnd,width);
                 break;
 
             case RECTANGLE:
-                newShape = new Rectangle(colors, pInit, pEnd);
+                newShape = new Rectangle(colors, pInit, pEnd,width);
                 break;
 
             case TRIANGLE:
-                newShape = new Triangle(colors, pInit, pEnd);
+                newShape = new Triangle(colors, pInit, pEnd,width);
                 break;
 
             case EQUILATERAL:
-                newShape = new Equilateral(colors, pInit, pEnd);
+                newShape = new Equilateral(colors, pInit, pEnd,width);
                 break;
+
             case TRUCK:
-                newShape = new Truck(colors, pInit, pEnd);
+                newShape = new Truck(colors, pInit, pEnd,width);
+                break;
+
+            case FREEHAND:
+                newShape = new Freehand(colors, pEnd,width);
                 break;
 
             default:
@@ -137,7 +143,9 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         }
 
         if (this.isDrawing) {
-            if (this.shapes.isEmpty() || pInit.equals(pEnd)) {
+            if (this.topBar.getSelectedshape() == EnumShape.FREEHAND) {
+                this.shapes.add(newShape);
+            }else if (this.shapes.isEmpty() || pInit.equals(pEnd)) {
                 this.shapes.add(newShape);
             } else {
                 this.shapes.set(this.shapes.size() - 1, newShape);
@@ -176,7 +184,8 @@ public class GraphicalArea extends JPanel implements MouseListener, MouseMotionL
         this.isErasing=false;
     }
     public void erase(){
-        Eraser eraser=new Eraser(this.pEnd,20);
+        int currentWidth = (int) this.topBar.getSelectedwidth();
+        Eraser eraser=new Eraser(this.pEnd,currentWidth);
         this.shapes.add(eraser);
         this.repaint();
     }

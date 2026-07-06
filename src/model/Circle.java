@@ -7,8 +7,8 @@ public class Circle extends Shape {
     private int width;
     private int height;
 
-    public Circle(Color color, Point pInit, Point pEnd) {
-        super(color);
+    public Circle(Color color, Point pInit, Point pEnd, int width) {
+        super(color,width);
         this.width = Math.abs(pEnd.getX() - pInit.getX());
         this.height = Math.abs(pEnd.getY() - pInit.getY());
         this.topLeft = pInit;

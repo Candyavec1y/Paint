@@ -6,5 +6,6 @@ public enum EnumShape {
     CIRCLE,
     TRIANGLE,
     EQUILATERAL,
-    TRUCK;
+    TRUCK,
+    FREEHAND;
 }

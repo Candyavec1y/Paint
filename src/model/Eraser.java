@@ -7,10 +7,9 @@ public class Eraser extends Shape{
     private int radius;
 
     public Eraser(Point center, int radius) {
-        super(Color.WHITE);
+        super(Color.WHITE,radius);
         this.center = center;
         this.radius = radius;
-
     }
 
     @Override
